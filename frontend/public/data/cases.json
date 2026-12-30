@@ -1,0 +1,469 @@
+{
+  "tables": [
+    {
+      "name": "reports",
+      "note": "Everything the police wrote down",
+      "columns": [
+        {
+          "name": "id",
+          "note": ""
+        },
+        {
+          "name": "filed_at",
+          "note": ""
+        },
+        {
+          "name": "place_id",
+          "note": ""
+        },
+        {
+          "name": "kind",
+          "note": "theft, fraud, complaint, ..."
+        },
+        {
+          "name": "text",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "statements",
+      "note": "What witnesses said",
+      "columns": [
+        {
+          "name": "report_id",
+          "note": ""
+        },
+        {
+          "name": "person_id",
+          "note": ""
+        },
+        {
+          "name": "text",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "people",
+      "note": "Everyone in town, down to the coat",
+      "columns": [
+        {
+          "name": "id",
+          "note": "R-101 and up"
+        },
+        {
+          "name": "name",
+          "note": ""
+        },
+        {
+          "name": "born",
+          "note": "year"
+        },
+        {
+          "name": "height_cm",
+          "note": ""
+        },
+        {
+          "name": "hair",
+          "note": "black, brown, blond, red, grey, bald"
+        },
+        {
+          "name": "glasses",
+          "note": "1 or 0"
+        },
+        {
+          "name": "coat",
+          "note": "it is cold, everyone has one"
+        },
+        {
+          "name": "job",
+          "note": ""
+        },
+        {
+          "name": "works_at",
+          "note": ""
+        },
+        {
+          "name": "street",
+          "note": ""
+        },
+        {
+          "name": "phone",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "places",
+      "note": "Shops, tram stops, phone boxes and the rest",
+      "columns": [
+        {
+          "name": "id",
+          "note": "P-01 and up"
+        },
+        {
+          "name": "name",
+          "note": ""
+        },
+        {
+          "name": "kind",
+          "note": "shop, tram stop, phone box, ..."
+        },
+        {
+          "name": "street",
+          "note": ""
+        },
+        {
+          "name": "phone",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "rides",
+      "note": "Tram cards, logged when someone gets on",
+      "columns": [
+        {
+          "name": "person_id",
+          "note": "owner of the card"
+        },
+        {
+          "name": "line",
+          "note": "1 or 2"
+        },
+        {
+          "name": "stop_id",
+          "note": ""
+        },
+        {
+          "name": "at",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "calls",
+      "note": "The telephone exchange",
+      "columns": [
+        {
+          "name": "from_phone",
+          "note": ""
+        },
+        {
+          "name": "to_phone",
+          "note": ""
+        },
+        {
+          "name": "started_at",
+          "note": ""
+        },
+        {
+          "name": "seconds",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "payments",
+      "note": "Tills of all the shops, in crowns",
+      "columns": [
+        {
+          "name": "person_id",
+          "note": "who paid"
+        },
+        {
+          "name": "place_id",
+          "note": ""
+        },
+        {
+          "name": "at",
+          "note": ""
+        },
+        {
+          "name": "amount",
+          "note": ""
+        },
+        {
+          "name": "paid_with",
+          "note": "the note handed over: 5 to 100"
+        },
+        {
+          "name": "served_by",
+          "note": "who was at the till"
+        }
+      ]
+    },
+    {
+      "name": "visits",
+      "note": "Tickets and door books: museum, cinema, pool, ...",
+      "columns": [
+        {
+          "name": "person_id",
+          "note": ""
+        },
+        {
+          "name": "place_id",
+          "note": ""
+        },
+        {
+          "name": "came_in",
+          "note": ""
+        },
+        {
+          "name": "went_out",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "loans",
+      "note": "Library books",
+      "columns": [
+        {
+          "name": "person_id",
+          "note": ""
+        },
+        {
+          "name": "title",
+          "note": ""
+        },
+        {
+          "name": "taken_on",
+          "note": ""
+        },
+        {
+          "name": "returned_on",
+          "note": "NULL while the book is out"
+        }
+      ]
+    },
+    {
+      "name": "boats",
+      "note": "The harbour register",
+      "columns": [
+        {
+          "name": "id",
+          "note": "B-01 and up"
+        },
+        {
+          "name": "name",
+          "note": ""
+        },
+        {
+          "name": "kind",
+          "note": "trawler, sailboat, dinghy"
+        },
+        {
+          "name": "owner_id",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "sailings",
+      "note": "Boats leaving and coming back",
+      "columns": [
+        {
+          "name": "boat_id",
+          "note": ""
+        },
+        {
+          "name": "left_at",
+          "note": ""
+        },
+        {
+          "name": "returned_at",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "slug": "goose",
+      "title": "The goose is gone",
+      "skill": "SELECT, WHERE, LIKE",
+      "story": [
+        "Tuesday, 3 November 1998. The bronze goose of Saltmere has vanished from the fountain on Market Square, and the town is not itself.",
+        "Someone who bakes bread for a living phoned it in. The query that is already typed in finds everyone with that job. Run it, and they step out of the crowd.",
+        "One of them saw the thief. Read the reports, then what the witnesses said, and find the one person who fits all of it."
+      ],
+      "starter": "SELECT id, name, job, street\nFROM people\nWHERE job = 'baker';",
+      "steps": [
+        {
+          "hint": "Start with the report. It was filed on 3 November and it mentions a goose.",
+          "sql": "SELECT * FROM reports WHERE text LIKE '%goose%';",
+          "isClue": false
+        },
+        {
+          "hint": "Three people gave a statement about this report. Look them up by its id.",
+          "sql": "SELECT person_id, text\nFROM statements\nWHERE report_id = (SELECT id FROM reports WHERE text LIKE '%bronze goose%');",
+          "isClue": false
+        },
+        {
+          "hint": "The baker says at least 190 cm.",
+          "sql": "SELECT id, name, height_cm FROM people WHERE height_cm >= 190;",
+          "isClue": true
+        },
+        {
+          "hint": "The tram driver saw red hair and glasses. Conditions are joined with AND.",
+          "sql": "SELECT id, name, hair, glasses\nFROM people\nWHERE hair = 'red' AND glasses = 1;",
+          "isClue": true
+        },
+        {
+          "hint": "There are maths teachers, music teachers and more. LIKE finds them all at once.",
+          "sql": "SELECT id, name, job FROM people WHERE job LIKE '%teacher%';",
+          "isClue": true
+        }
+      ],
+      "solution": "SELECT id, name\nFROM people\nWHERE height_cm >= 190\n  AND hair = 'red'\n  AND glasses = 1\n  AND job LIKE '%teacher%';",
+      "epilogue": [
+        "Bertil Crook, swimming teacher. The goose was at the bottom of the Tidal Baths, where the second years were supposed to dive for it.",
+        "\"They were bored of the rubber rings,\" he said. The goose is back. It has never been so clean."
+      ]
+    },
+    {
+      "slug": "storm",
+      "title": "A storm for one",
+      "skill": "JOIN",
+      "story": [
+        "Friday, 6 November. A voice on the phone warned the harbour of a terrible storm. The fishing boats stayed in, and the sky stayed blue.",
+        "Somebody wanted the whole bay for themselves. They made the call, took a tram and went out to sea that same morning.",
+        "The archive knows phone numbers, tram cards and boats, but each of them in a table of its own. Bring them together."
+      ],
+      "starter": "SELECT boats.name AS boat, people.id, people.name AS owner\nFROM boats\nJOIN people ON people.id = boats.owner_id;",
+      "steps": [
+        {
+          "hint": "Read the report from the harbour office and what the harbour master has to say.",
+          "sql": "SELECT reports.text AS report, statements.text AS statement\nFROM reports\nJOIN statements ON statements.report_id = reports.id\nWHERE reports.text LIKE '%storm%';",
+          "isClue": false
+        },
+        {
+          "hint": "Calls only have numbers. The numbers of the harbour office and of the phone boxes are in places.",
+          "sql": "SELECT box.name, box.street, calls.started_at\nFROM calls\nJOIN places AS office ON office.phone = calls.to_phone\nJOIN places AS box ON box.phone = calls.from_phone\nWHERE office.name = 'Harbour Office'\n  AND calls.started_at LIKE '1998-11-06 05:%';",
+          "isClue": false
+        },
+        {
+          "hint": "Who got on a tram at Mill Lane in the minutes after 05:12? One tram had the bell, but take everyone up to half past five.",
+          "sql": "SELECT people.id, people.name, rides.at\nFROM rides\nJOIN people ON people.id = rides.person_id\nJOIN places ON places.id = rides.stop_id\nWHERE places.name = 'Mill Lane'\n  AND rides.at BETWEEN '1998-11-06 05:12' AND '1998-11-06 05:30';",
+          "isClue": true
+        },
+        {
+          "hint": "And who owns a boat that left the harbour on 6 November?",
+          "sql": "SELECT people.id, people.name, boats.name AS boat, sailings.left_at\nFROM sailings\nJOIN boats ON boats.id = sailings.boat_id\nJOIN people ON people.id = boats.owner_id\nWHERE sailings.left_at LIKE '1998-11-06%';",
+          "isClue": true
+        }
+      ],
+      "solution": "SELECT DISTINCT people.id, people.name, boats.name AS boat\nFROM people\nJOIN boats ON boats.owner_id = people.id\nJOIN sailings ON sailings.boat_id = boats.id\nJOIN rides ON rides.person_id = people.id\nJOIN places ON places.id = rides.stop_id\nWHERE sailings.left_at LIKE '1998-11-06%'\n  AND places.name = 'Mill Lane'\n  AND rides.at BETWEEN '1998-11-06 05:12' AND '1998-11-06 05:30';",
+      "epilogue": [
+        "Signe Marlow sold four hundred kilos of herring that day and could not explain why she was the only one who had any.",
+        "The judge sentenced her to reading the weather forecast on local radio, every morning at five, for a year. She is rather good at it."
+      ]
+    },
+    {
+      "slug": "atlas",
+      "title": "One lemon, please",
+      "skill": "GROUP BY, HAVING, NULL",
+      "story": [
+        "Sunday, 8 November. The bank has counted the takings of the week, and some of the fifties are home-made.",
+        "One purchase with a big note means nothing, people do it every day. The same person doing it in shop after shop is another matter.",
+        "Single rows will not help you this time. Count them."
+      ],
+      "starter": "SELECT places.name AS shop, COUNT(*) AS payments, SUM(amount) AS crowns\nFROM payments\nJOIN places ON places.id = payments.place_id\nGROUP BY places.id\nORDER BY crowns DESC;",
+      "steps": [
+        {
+          "hint": "The report was filed on 8 November. Two people know something about the paper.",
+          "sql": "SELECT reports.text AS report, statements.text AS statement\nFROM reports\nJOIN statements ON statements.report_id = reports.id\nWHERE reports.text LIKE '%false fifty%';",
+          "isClue": false
+        },
+        {
+          "hint": "Take the payments under 10 crowns made with a 50, and count the different shops for each person. Some people simply like the same cafe.",
+          "sql": "SELECT person_id, COUNT(DISTINCT place_id) AS shops\nFROM payments\nWHERE paid_with = 50 AND amount < 10\nGROUP BY person_id\nHAVING COUNT(DISTINCT place_id) >= 7\nORDER BY shops DESC;",
+          "isClue": true
+        },
+        {
+          "hint": "Who still has an atlas at home? A book that is not back has NULL in returned_on, and NULL is found with IS, not with =.",
+          "sql": "SELECT person_id, title, taken_on\nFROM loans\nWHERE title LIKE '%atlas%' AND returned_on IS NULL;",
+          "isClue": true
+        }
+      ],
+      "solution": "SELECT people.id, people.name, COUNT(DISTINCT payments.place_id) AS shops\nFROM payments\nJOIN people ON people.id = payments.person_id\nWHERE paid_with = 50 AND amount < 10\n  AND people.id IN (\n    SELECT person_id FROM loans\n    WHERE title LIKE '%atlas%' AND returned_on IS NULL\n  )\nGROUP BY people.id\nHAVING shops >= 7;",
+      "epilogue": [
+        "Casimir Vane has been writing a novel about a forger for eleven years. His publisher asked for more realism.",
+        "The atlases are back without their end pages. The book comes out in spring, and the first chapter is said to be very convincing."
+      ]
+    },
+    {
+      "slug": "twins",
+      "title": "In two places at once",
+      "skill": "Window functions, WITH",
+      "story": [
+        "Saturday, 14 November. According to the tram company, several people in Saltmere have learned to be in two places at the same time.",
+        "They have not. Their cards were copied by someone who had them in hand for a moment, at one of the tills in town.",
+        "First find the cards that did the impossible. Then find the one person who served all of their owners."
+      ],
+      "starter": "SELECT person_id, stop_id, at,\n  LAG(at) OVER (PARTITION BY person_id ORDER BY at) AS last_at\nFROM rides\nORDER BY person_id, at\nLIMIT 40;",
+      "steps": [
+        {
+          "hint": "The report comes from the tram depot. The driver tells you what is impossible, the accountant what is merely clumsy.",
+          "sql": "SELECT reports.text AS report, statements.text AS statement\nFROM reports\nJOIN statements ON statements.report_id = reports.id\nWHERE reports.text LIKE '%tram cards%';",
+          "isClue": false
+        },
+        {
+          "hint": "Put every ride next to the one before it on the same card. LAG does that. Then keep the pairs with different stops and less than 180 seconds between them. unixepoch() turns a time into seconds.",
+          "sql": "SELECT person_id FROM (\n  SELECT person_id, stop_id, at,\n    LAG(stop_id) OVER card AS last_stop,\n    LAG(at) OVER card AS last_at\n  FROM rides\n  WINDOW card AS (PARTITION BY person_id ORDER BY at)\n)\nWHERE stop_id <> last_stop\n  AND unixepoch(at) - unixepoch(last_at) < 180;",
+          "isClue": false
+        },
+        {
+          "hint": "Those are the owners. In payments, served_by says who was at the till. Who served every single one of them? One baker comes close.",
+          "sql": "WITH copied AS (\n  SELECT person_id FROM (\n    SELECT person_id, stop_id, at,\n      LAG(stop_id) OVER card AS last_stop,\n      LAG(at) OVER card AS last_at\n    FROM rides\n    WINDOW card AS (PARTITION BY person_id ORDER BY at)\n  )\n  WHERE stop_id <> last_stop\n    AND unixepoch(at) - unixepoch(last_at) < 180\n)\nSELECT served_by, COUNT(DISTINCT person_id) AS copied_cards\nFROM payments\nWHERE person_id IN (SELECT person_id FROM copied)\nGROUP BY served_by\nHAVING copied_cards = (SELECT COUNT(DISTINCT person_id) FROM copied);",
+          "isClue": true
+        }
+      ],
+      "solution": "WITH copied AS (\n  SELECT person_id FROM (\n    SELECT person_id, stop_id, at,\n      LAG(stop_id) OVER card AS last_stop,\n      LAG(at) OVER card AS last_at\n    FROM rides\n    WINDOW card AS (PARTITION BY person_id ORDER BY at)\n  )\n  WHERE stop_id <> last_stop\n    AND unixepoch(at) - unixepoch(last_at) < 180\n)\nSELECT served_by, COUNT(DISTINCT person_id) AS copied_cards\nFROM payments\nWHERE person_id IN (SELECT person_id FROM copied)\nGROUP BY served_by\nHAVING copied_cards = (SELECT COUNT(DISTINCT person_id) FROM copied);",
+      "epilogue": [
+        "Odette Pym from the station kiosk, with a card reader under the counter between the mints and the matches.",
+        "The tram company was so impressed that it hired her to build cards that cannot be copied. So far she has not managed to break them, and it annoys her."
+      ]
+    },
+    {
+      "slug": "ladder",
+      "title": "Who held the ladder?",
+      "skill": "Self join, NOT EXISTS",
+      "story": [
+        "Friday, 13 November. Someone has stolen the light out of the lighthouse. One thief is in custody and says nothing useful.",
+        "He had a partner. They were careful: never a phone call between them, not in two weeks. But they took the same tram on far too many days.",
+        "Find who travelled with Otto Brand, never called him, and was nowhere to be seen at 21:10 on 12 November."
+      ],
+      "starter": "SELECT * FROM people WHERE name = 'Otto Brand';",
+      "steps": [
+        {
+          "hint": "The report is about the lighthouse. Read the statements too, Otto says more than he means to.",
+          "sql": "SELECT reports.text AS report, statements.text AS statement\nFROM reports\nJOIN statements ON statements.report_id = reports.id\nWHERE reports.text LIKE '%lighthouse%';",
+          "isClue": false
+        },
+        {
+          "hint": "Join rides with itself: his rides on one side, everyone else's on the other, same stop and same minute. Then count the days. Five or more is no accident.",
+          "sql": "SELECT partner.person_id, COUNT(DISTINCT date(partner.at)) AS days\nFROM rides AS thief\nJOIN rides AS partner\n  ON partner.stop_id = thief.stop_id\n  AND partner.at = thief.at\n  AND partner.person_id <> thief.person_id\nWHERE thief.person_id = (SELECT id FROM people WHERE name = 'Otto Brand')\nGROUP BY partner.person_id\nHAVING days >= 5;",
+          "isClue": true
+        },
+        {
+          "hint": "The partner never phoned him, in either direction. NOT EXISTS finds people by what is missing.",
+          "sql": "SELECT id, name\nFROM people\nWHERE NOT EXISTS (\n  SELECT 1\n  FROM calls\n  JOIN people AS thief ON thief.name = 'Otto Brand'\n  WHERE (from_phone = thief.phone AND to_phone = people.phone)\n    OR (from_phone = people.phone AND to_phone = thief.phone)\n);",
+          "isClue": true
+        },
+        {
+          "hint": "Whoever was in the cinema at 21:10 did not hold a ladder. An alibi is a visit that began before and ended after.",
+          "sql": "SELECT id, name\nFROM people\nWHERE NOT EXISTS (\n  SELECT 1\n  FROM visits\n  WHERE person_id = people.id\n    AND came_in <= '1998-11-12 21:10'\n    AND went_out >= '1998-11-12 21:10'\n);",
+          "isClue": true
+        }
+      ],
+      "solution": "WITH together AS (\n  SELECT partner.person_id, COUNT(DISTINCT date(partner.at)) AS days\n  FROM rides AS thief\n  JOIN rides AS partner\n    ON partner.stop_id = thief.stop_id\n    AND partner.at = thief.at\n    AND partner.person_id <> thief.person_id\n  WHERE thief.person_id = (SELECT id FROM people WHERE name = 'Otto Brand')\n  GROUP BY partner.person_id\n  HAVING days >= 5\n), silent AS (\n  SELECT id, name\n  FROM people\n  WHERE NOT EXISTS (\n    SELECT 1\n    FROM calls\n    JOIN people AS thief ON thief.name = 'Otto Brand'\n    WHERE (from_phone = thief.phone AND to_phone = people.phone)\n      OR (from_phone = people.phone AND to_phone = thief.phone)\n  )\n), no_alibi AS (\n  SELECT id, name\n  FROM people\n  WHERE NOT EXISTS (\n    SELECT 1\n    FROM visits\n    WHERE person_id = people.id\n      AND came_in <= '1998-11-12 21:10'\n      AND went_out >= '1998-11-12 21:10'\n  )\n)\nSELECT people.id, people.name, together.days\nFROM people\nJOIN together ON together.person_id = people.id\nWHERE people.id IN (SELECT id FROM silent)\n  AND people.id IN (SELECT id FROM no_alibi);",
+      "epilogue": [
+        "Wilma Thorne, painter. The lamp stood in her studio, pointed at a canvas. \"You have no idea how dark November is,\" she said.",
+        "The lighthouse is lit again. The painting is called Self-portrait at 90 Kilograms and hangs in the Museum of Knots, because there was a free wall."
+      ]
+    }
+  ]
+}

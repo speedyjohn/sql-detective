@@ -1,0 +1,35 @@
+[project]
+name = "saltmere"
+version = "1.0.0"
+description = "Builds the town archive and the cases for SQL Detective"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[project.scripts]
+saltmere = "saltmere.cli:main"
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["saltmere", "saltmere.cases"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+# These files are mostly prose.
+"saltmere/cases/*" = ["E501"]
+"saltmere/small_matters.py" = ["E501"]
+"saltmere/vocabulary.py" = ["SIM905"]

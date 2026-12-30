@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SQL Detective</title>
+    <meta
+      name="description"
+      content="Five small-town crimes to solve with SQL. Every query makes people step out of the crowd."
+    />
+    <meta name="theme-color" content="#040a1c" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23040a1c'/%3E%3Cg fill='%231b2850'%3E%3Ccircle cx='7' cy='14' r='4'/%3E%3Cpath d='M1 32V20h12v12zM19 32V20h12v12z'/%3E%3Ccircle cx='25' cy='14' r='4'/%3E%3C/g%3E%3Ccircle cx='16' cy='10' r='5' fill='%23f1cdb0'/%3E%3Cpath d='M9 32V17h14v15z' fill='%236cc7f0'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <header>
+      <h1>SQL Detective</h1>
+      <nav id="cases" aria-label="Cases"></nav>
+      <a href="https://github.com/speedyjohn/sql-detective">Source</a>
+    </header>
+
+    <section id="town" aria-label="The town">
+      <canvas id="crowd" role="img" aria-label="Everyone in Saltmere"></canvas>
+      <p id="who" hidden></p>
+      <p id="count" role="status">The archive is loading.</p>
+    </section>
+
+    <main>
+      <section id="file" aria-label="Case file">
+        <div role="tablist" aria-label="Case file">
+          <button id="tab-case" type="button" role="tab" aria-controls="panel-case">Case</button>
+          <button id="tab-tables" type="button" role="tab" aria-controls="panel-tables">Tables</button>
+          <button id="tab-notebook" type="button" role="tab" aria-controls="panel-notebook">Notebook</button>
+        </div>
+        <div id="panel-case" role="tabpanel" aria-labelledby="tab-case"></div>
+        <div id="panel-tables" role="tabpanel" aria-labelledby="tab-tables" hidden></div>
+        <div id="panel-notebook" role="tabpanel" aria-labelledby="tab-notebook" hidden></div>
+        <form id="accuse" autocomplete="off">
+          <label for="suspect">Who did it?</label>
+          <div>
+            <input id="suspect" name="suspect" list="everyone" placeholder="Name or id" spellcheck="false" />
+            <button type="submit">Accuse</button>
+          </div>
+          <datalist id="everyone"></datalist>
+          <p id="verdict" role="status"></p>
+        </form>
+      </section>
+
+      <section id="desk" aria-label="Query">
+        <div id="editor"></div>
+        <div id="bar">
+          <button id="run" type="button" class="primary" disabled>Run <kbd></kbd></button>
+          <p id="outcome" role="status"></p>
+        </div>
+        <div id="result" tabindex="0" role="region" aria-label="Result"></div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
